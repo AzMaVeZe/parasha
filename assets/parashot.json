@@ -63,7 +63,7 @@
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "ויחי": {
   "sefer": "ספר בראשית",
@@ -81,61 +81,61 @@
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "בא": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "בשלח": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "יתרו": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "משפטים": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "תרומה": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "תצוה": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "כי תשא": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "ויקהל": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "פקודי": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "ויקרא": {
   "sefer": "ספר ויקרא",
@@ -147,55 +147,55 @@
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "שמיני": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "תזריע": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "מצורע": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "אחרי מות": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "קדושים": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "אמור": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "בהר סיני": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "בחוקותי": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "במדבר": {
   "sefer": "ספר במדבר",
@@ -207,61 +207,61 @@
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "בהעלותך": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "שלח לך": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "קרח": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "חקת": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "בלק": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "פינחס": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "מטות": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "מסעי": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "דברים": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "ואתחנן": {
   "sefer": "ספר דברים",
@@ -315,13 +315,13 @@
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "וזאת הברכה": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "ראש השנה": {
   "sefer": "חגים ומועדים",
@@ -345,7 +345,7 @@
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "פורים": {
   "sefer": "חגים ומועדים",

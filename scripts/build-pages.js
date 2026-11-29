@@ -174,6 +174,10 @@ const shareImage = e => {
 const previewPath = p => p.replace('assets/pdfs/', 'assets/previews/').replace(/\.pdf$/i, '.jpg');
 const fileHere = rel => fs.existsSync(path.join(root, rel));
 const episodeId = url => { const m = /open\.spotify\.com\/episode\/([A-Za-z0-9]+)/.exec(url || ''); return m ? m[1] : null; };
+/* פרק מתוזמן (spotifyFrom ב-js/data.js) עוד לא מתנגן בספוטיפיי. בזמן הבנייה הוא
+ * לא נכנס לנתונים המובנים ול-llms.txt, ובעמוד הוא נכתב מוסתר עם data-podcast-from;
+ * js/podcast-gate.js חושף אותו בדפדפן מרגע השחרור, בלי צורך בבנייה מחדש. */
+const released = p => !p.spotifyFrom || isNaN(Date.parse(p.spotifyFrom)) || Date.now() >= Date.parse(p.spotifyFrom);
 
 /* שיתוף בווטסאפ: תמיד הכתובת הסטטית /p/<שם>/ ולא #p=. ווטסאפ קורא את
  * og:image מהעמוד שבקישור, ומה שאחרי # לא מגיע לשרת - כך כל פרשה מגיעה
@@ -200,7 +204,9 @@ for (const sefer of DATA) {
       href: pagePath(p.name),
       pdf: hasPdf ? p.pdf : null,
       preview,
-      episode: episodeId(p.spotify),
+      episode: released(p) ? episodeId(p.spotify) : null,
+      pendingEpisode: released(p) ? null : episodeId(p.spotify),
+      episodeFrom: released(p) ? null : p.spotifyFrom,
       riddle: RIDDLES[p.name] || null,
       // עמוד בלי דף אינו ראוי לאינדוקס - אין בו תוכן. הוא עדיין נוצר, כדי
       // שהניווט והקישורים לא ישברו, אבל מסומן noindex ואינו במפת האתר.
@@ -550,20 +556,24 @@ function parashaPage(e) {
 
     <aside class="parasha-page__aside">`;
 
-  if (e.episode) {
+  const ep = e.episode || e.pendingEpisode;
+  if (ep) {
+    const gate = e.pendingEpisode ? ` hidden data-podcast-from="${esc(e.episodeFrom)}"` : '';
     main += `
-      <div class="parasha-page__podcast">
+      <div class="parasha-page__podcast"${gate}>
         <div class="podcast">
           <div class="podcast__title">האזנה לפודקאסט</div>
-          <iframe src="https://open.spotify.com/embed/episode/${esc(e.episode)}?utm_source=generator"
+          <iframe src="https://open.spotify.com/embed/episode/${esc(ep)}?utm_source=generator"
                   title="נגן ספוטיפיי - פודקאסט על ${esc(e.title)}" height="152" loading="lazy"
                   style="border-radius:12px" allow="encrypted-media"></iframe>
-          <a class="podcast__link" href="https://open.spotify.com/episode/${esc(e.episode)}" target="_blank" rel="noopener noreferrer">פתיחת הפרק בספוטיפיי<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>
+          <a class="podcast__link" href="https://open.spotify.com/episode/${esc(ep)}" target="_blank" rel="noopener noreferrer">פתיחת הפרק בספוטיפיי<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>
         </div>
       </div>`;
-  } else if (SHOW_URL) {
+  }
+  if (!e.episode && SHOW_URL) {
+    const until = e.pendingEpisode ? ` data-podcast-until="${esc(e.episodeFrom)}"` : '';
     main += `
-      <div class="parasha-page__podcast">
+      <div class="parasha-page__podcast"${until}>
         <div class="podcast">
           <div class="podcast__title">הפודקאסט</div>
           <a class="podcast__showlink" href="${esc(SHOW_URL)}" target="_blank" rel="noopener noreferrer">כל פרקי "${esc(BRAND)}" בספוטיפיי<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>
@@ -607,6 +617,7 @@ function parashaPage(e) {
     noindex: !e.indexable,
     jsonld: { '@context': 'https://schema.org', '@graph': graph },
   }) + '\n' + main + '\n' + footer + '\n<script src="/js/a11y.js"></script>\n<script src="/js/analytics.js"></script>' +
+    (e.pendingEpisode ? '\n<script src="/js/podcast-gate.js"></script>' : '') +
     (sources ? '\n<script src="/js/sefaria-report.js" defer></script>' : '') + '\n</body>\n</html>\n';
 }
 
