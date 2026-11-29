@@ -37,7 +37,7 @@ window.PARASHA_DATA = [
   { name: 'חיי שרה', box: B('uaf9u05b67'), pdf: P('bereshit-חיי-שרה.pdf'), spotify: 'https://open.spotify.com/episode/0ppFcEziOE2qSsVbeSlGui' },
   { name: 'תולדות', box: B('fa9s1rnhmj'), pdf: P('bereshit-תולדות.pdf'), spotify: 'https://open.spotify.com/episode/2dUsJVjW7vuDxTDJ0UakaZ' },
   { name: 'ויצא', box: B('t6azco76b4'), pdf: P('bereshit-ויצא.pdf') },
-  { name: 'וישלח', box: B('qsydaxq39q'), pdf: P('bereshit-וישלח.pdf') },
+  { name: 'וישלח', box: B('qsydaxq39q'), pdf: P('bereshit-וישלח.pdf'), spotify: 'https://open.spotify.com/episode/4odxNvgUS5upavORemn2gw' },
   { name: 'וישב', box: B('36zdx81vqr'), pdf: P('bereshit-וישב.pdf'), spotify: 'https://open.spotify.com/episode/5laeFHTpyu54kJY4tHUf7I' },
   { name: 'מקץ', box: B('divfe8qyb3'), pdf: P('bereshit-מקץ.pdf'), spotify: 'https://open.spotify.com/episode/2gQK3OoPs1p4855EUSCROn' },
   { name: 'ויגש', box: B('l7y1v36820'), pdf: P('bereshit-ויגש.pdf') },
