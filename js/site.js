@@ -141,6 +141,16 @@
     const m = /open\.spotify\.com\/episode\/([A-Za-z0-9]+)/.exec(url || '');
     return m ? m[1] : null;
   }
+  // פרק מתוזמן: spotifyFrom הוא רגע השחרור בספוטיפיי. עד אז הנגן לא מוצג,
+  // כי פרק שעוד לא יצא לא מתנגן בהטמעה.
+  function spotifyReleased(p) {
+    if (!p.spotifyFrom) return true;
+    const t = Date.parse(p.spotifyFrom);
+    return isNaN(t) || Date.now() >= t;
+  }
+  function liveSpotifyId(p) {
+    return spotifyReleased(p) ? spotifyEpisodeId(p.spotify) : null;
+  }
   function fileAudioSrcFor(p) {
     if (p.audio) return /^https?:/.test(p.audio) ? p.audio : 'assets/audio/' + p.audio;
     if (p.pdf) return p.pdf.replace('assets/pdfs/', 'assets/audio/').replace(/\.pdf$/i, '.m4a');
@@ -152,12 +162,12 @@
     return audioManifest ? audioManifest.has(src.replace('assets/audio/', '')) : false;
   }
   function hasPodcast(p) {
-    return !!spotifyEpisodeId(p.spotify) || fileAudioAvailable(fileAudioSrcFor(p));
+    return !!liveSpotifyId(p) || fileAudioAvailable(fileAudioSrcFor(p));
   }
 
   // בונה נגן פודקאסט (ספוטיפיי מוטמע או קובץ מקומי); מחזיר null אם אין מקור
   function buildPodcast(p, title) {
-    const spotifyId = spotifyEpisodeId(p.spotify);
+    const spotifyId = liveSpotifyId(p);
     const fileSrc = fileAudioSrcFor(p);
     if (!spotifyId && !fileAudioAvailable(fileSrc)) return null;
     const wrap = el('div', 'podcast');
