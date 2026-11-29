@@ -163,13 +163,19 @@ const clip = t => (t.length <= CLIP ? t : t.slice(0, t.lastIndexOf(' ', CLIP)) +
 // תמונת השיתוף של העמוד (scripts/make-share.mjs). מה שווטסאפ מציג כששולחים
 // את הקישור; בלעדיה - תמונת האתר הכללית.
 const sharePath = name => 'assets/share/' + slug(name) + '.jpg';
+// בכתובת התמונה רק אותיות לטיניות (assets/share/<en>.jpg): הקובץ מועתק לפלט
+// בשם הלטיני, כמו כתובת השיתוף עצמה (ראו latinPath).
+const shareImagePath = e => 'assets/share/' + e.en + '.jpg';
 // ?v= לפי תוכן הקובץ: ווטסאפ שומר תמונה לפי הכתובת, כך שתמונה שהוחלפה
 // (למשל כשנוסף לפרשה כרטיס פודקאסט) נטענת מחדש.
 const shareImage = e => {
   const rel = sharePath(e.name);
   if (!fileHere(rel)) return null;
   const v = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(root, rel))).digest('hex').slice(0, 8);
-  return abs(rel) + '?v=' + v;
+  const latin = shareImagePath(e);
+  fs.mkdirSync(path.join(out, 'assets/share'), { recursive: true });
+  fs.copyFileSync(path.join(root, rel), path.join(out, latin));
+  return abs(latin) + '?v=' + v;
 };
 const previewPath = p => p.replace('assets/pdfs/', 'assets/previews/').replace(/\.pdf$/i, '.jpg');
 const fileHere = rel => fs.existsSync(path.join(root, rel));
@@ -179,7 +185,13 @@ const episodeId = url => { const m = /open\.spotify\.com\/episode\/([A-Za-z0-9]+
  * og:image מהעמוד שבקישור, ומה שאחרי # לא מגיע לשרת - כך כל פרשה מגיעה
  * עם תמונת השיתוף שלה. js/site.js בונה את אותו קישור בתוך האתר. */
 const waText = (title, url) => title + ' - ' + BRAND + '\n' + url;
-const waHref = e => 'https://wa.me/?text=' + encodeURIComponent(waText(e.title, e.url));
+const waHref = e => 'https://wa.me/?text=' + encodeURIComponent(waText(e.title, e.shareUrl));
+
+/* כתובת השיתוף: /p/<en>/, עותק של העמוד בכתובת באותיות לטיניות בלבד.
+ * בקישור עם עברית בכתובת (‎/p/%D7%95…‎) ווטסאפ לא הציג תצוגה מקדימה, אף שכל
+ * תגיות ה-og היו במקומן. ה-canonical של העותק מצביע על העמוד העברי, כך
+ * שלמנועי חיפוש זה עמוד אחד. js/site.js בונה את אותו קישור מ-p.en. */
+const latinPath = e => '/p/' + e.en + '/';
 
 const isChag = sefer => sefer.id === 'chagim';
 const rowTitle = (sefer, p) => (isChag(sefer) ? p.name : 'פרשת ' + p.name);
@@ -196,6 +208,8 @@ for (const sefer of DATA) {
     entries.push({
       p, sefer, name: p.name, note: p.note || '',
       title: rowTitle(sefer, p),
+      en: p.en,
+      shareUrl: SITE + '/p/' + p.en + '/',
       url: pageUrl(p.name),
       href: pagePath(p.name),
       pdf: hasPdf ? p.pdf : null,
@@ -209,6 +223,16 @@ for (const sefer of DATA) {
   }
 }
 entries.forEach((e, i) => { e.prev = entries[i - 1] || null; e.next = entries[i + 1] || null; });
+{ // שם לטיני לכל דף, ייחודי, ובלי תווים שדורשים קידוד בכתובת
+  const seenEn = new Set();
+  for (const e of entries) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.en || '') || seenEn.has(e.en)) {
+      console.error('שגיאה: ל-' + e.name + ' אין en תקין וייחודי ב-js/data.js (' + e.en + ')');
+      process.exit(1);
+    }
+    seenEn.add(e.en);
+  }
+}
 
 /* ---------- טקסטים ---------- */
 function metaTitle(e) {
@@ -290,7 +314,7 @@ function head(o) {
 <meta property="og:site_name" content="${esc(BRAND_FULL)}">
 <meta property="og:title" content="${esc(o.ogTitle || o.title)}">
 <meta property="og:description" content="${esc(o.description)}">
-<meta property="og:url" content="${esc(o.url)}">
+<meta property="og:url" content="${esc(o.ogUrl || o.url)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:image:secure_url" content="${esc(image)}">
 <meta property="og:image:type" content="image/jpeg">
@@ -348,7 +372,7 @@ const podcastNode = SHOW_URL ? Object.assign({
 const baseGraph = () => [websiteNode, personNode].concat(podcastNode ? [podcastNode] : []);
 
 /* ---------- עמוד דף בודד ---------- */
-function parashaPage(e) {
+function parashaPage(e, ogUrl) {
   const url = e.url;
   const text = sheetText(e.pdf);
   const sources = sheetSources(e.pdf);
@@ -601,13 +625,15 @@ function parashaPage(e) {
     ogTitle: e.title + ' - ' + BRAND,
     description: metaDescription(e),
     url: url,
+    ogUrl: ogUrl,
     ogType: 'article',
     image: shareImage(e) || undefined,
     imageAlt: e.title + ' - ' + BRAND,
     noindex: !e.indexable,
     jsonld: { '@context': 'https://schema.org', '@graph': graph },
   }) + '\n' + main + '\n' + footer + '\n<script src="/js/a11y.js"></script>\n<script src="/js/analytics.js"></script>' +
-    (sources ? '\n<script src="/js/sefaria-report.js" defer></script>' : '') + '\n</body>\n</html>\n';
+    // בעותק הלטיני אין דיווח לספריא: הוא יוצא פעם אחת, מהעמוד העברי
+    (sources && !ogUrl ? '\n<script src="/js/sefaria-report.js" defer></script>' : '') + '\n</body>\n</html>\n';
 }
 
 /* ---------- מפת הארכיון: /p/ ---------- */
@@ -749,6 +775,7 @@ function write(rel, content) {
 let pages = 0;
 for (const e of entries) {
   write(path.join('p', slug(e.name), 'index.html'), parashaPage(e));
+  write(path.join('p', e.en, 'index.html'), parashaPage(e, e.shareUrl));
   const src = sheetSources(e.pdf);
   if (src) write(path.join('p', slug(e.name), 'sources.html'), sourcesReportPage(e, src));
   // מראה מקום שכבר אינו בפסקה (או בהערה) שלו - אחרי חילוץ מחדש של הטקסט - לא יהפוך לקישור.

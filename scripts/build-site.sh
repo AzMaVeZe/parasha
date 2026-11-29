@@ -56,7 +56,8 @@ done
 want=$(node -e 'global.window={};require("./js/data.js");
   const s=new Set();for(const f of window.PARASHA_DATA)for(const p of f.parshiot)s.add(p.name);
   console.log(s.size)')
-got=$(find dist/p -mindepth 2 -name index.html | wc -l | tr -d ' ')
+# כל דף נוצר פעמיים: בכתובת העברית ובכתובת השיתוף הלטינית (/p/<en>/)
+got=$(( $(find dist/p -mindepth 2 -name index.html | wc -l | tr -d ' ') / 2 ))
 if [ "$want" != "$got" ]; then
   echo "שגיאה: נוצרו $got עמודי דף מתוך $want שב-js/data.js" >&2; exit 1
 fi
