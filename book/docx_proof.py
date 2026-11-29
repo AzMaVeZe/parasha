@@ -8,7 +8,8 @@
 כללי הבית (גרשיים, מקף, כתיב) כבר מוחלים, בלי סימון.
 
 עברית ב-Word (ראו hebrew-document-generator): כל פסקה עם <w:bidi/>, הטקסט מפוצל לריצות לפי כתב,
-גופן ו-szCs לכל ריצה, ו-<w:rtl/> רק על ריצות עבריות בפסקה בלי אותיות לטיניות.
+גופן ו-szCs לכל ריצה, ו-<w:rtl/> על כל ריצה עברית – גם בפסקה שיש בה אנגלית. בלי הסימון Word מסדר את
+הריצות העבריות שבפסקה כזו משמאל לימין, וחלקי המשפט מתחלפים בשורה (וישב, 29.11.2026; book/fix_docx_rtl.py).
 """
 import datetime
 import os
@@ -184,10 +185,9 @@ FOOT = [None]                                     # Footnotes של הקובץ ה
 
 def write_runs(p_el, text, font, size):
     """ריצות טקסט (עם מעקב שינויים) לתוך אלמנט פסקה – להערות השוליים. מקום לבדיקה: הדגשה והסיבה בסוגריים."""
-    has_latin = bool(re.search('[A-Za-z]', house.plain(text)))
     for seg, chk, rev in segments(text):
         for piece, is_heb in split_script(seg):
-            rtl = bool(is_heb) and not has_latin
+            rtl = bool(is_heb)
             r = p_el.makeelement(qn('w:r'), {})
             rpr(r, font, size, False, rtl, highlight=chk is not None)
             t = r.makeelement(qn('w:delText' if rev == 'del' else 'w:t'), {})
@@ -220,7 +220,6 @@ def rtl_para(p, align=None):
 
 def write(doc, p, text, font=FONT, size=12, bold=False):
     """פסקה עם סימונים: ריצות לפי כתב, מעקב שינויים, הדגשה + הערה למקומות לבדיקה, והערות שוליים."""
-    has_latin = bool(re.search('[A-Za-z]', house.plain(text)))
     pending = {}          # סיבה ← ריצות (להערה אחת על כל קטע לבדיקה)
     for seg0, chk, rev in segments(text):
         bits = re.split(house.FN + '(.*?)' + house.FE, seg0)
@@ -233,7 +232,7 @@ def write(doc, p, text, font=FONT, size=12, bold=False):
                     run.font.superscript = True
                 continue
             for piece, is_heb in split_script(seg):
-                rtl = bool(is_heb) and not has_latin
+                rtl = bool(is_heb)
                 if rev in ('ins', 'del'):
                     _rev[0] += 1
                     wrap = p._p.makeelement(qn('w:' + rev), {qn('w:id'): str(_rev[0]), qn('w:author'): AUTHOR,
