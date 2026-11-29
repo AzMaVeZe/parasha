@@ -38,8 +38,8 @@ window.PARASHA_DATA = [
   { name: 'תולדות', box: B('fa9s1rnhmj'), pdf: P('bereshit-תולדות.pdf'), spotify: 'https://open.spotify.com/episode/2dUsJVjW7vuDxTDJ0UakaZ' },
   { name: 'ויצא', box: B('t6azco76b4'), pdf: P('bereshit-ויצא.pdf') },
   { name: 'וישלח', box: B('qsydaxq39q'), pdf: P('bereshit-וישלח.pdf') },
-  { name: 'וישב', box: B('36zdx81vqr'), pdf: P('bereshit-וישב.pdf'), spotify: 'https://open.spotify.com/episode/2gQK3OoPs1p4855EUSCROn' },
-  { name: 'מקץ', box: B('divfe8qyb3'), pdf: P('bereshit-מקץ.pdf') },
+  { name: 'וישב', box: B('36zdx81vqr'), pdf: P('bereshit-וישב.pdf') },
+  { name: 'מקץ', box: B('divfe8qyb3'), pdf: P('bereshit-מקץ.pdf'), spotify: 'https://open.spotify.com/episode/2gQK3OoPs1p4855EUSCROn' },
   { name: 'ויגש', box: B('l7y1v36820'), pdf: P('bereshit-ויגש.pdf') },
   { name: 'ויחי', box: B('qa92ennyuc'), pdf: P('bereshit-ויחי.pdf') } ] },
  { id: 'shmot', name: 'ספר שמות', compilation: P('sefer-שמות.pdf'), parshiot: [

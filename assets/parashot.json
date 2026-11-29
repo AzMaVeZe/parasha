@@ -51,13 +51,13 @@
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": false
  },
  "מקץ": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": true
  },
  "ויגש": {
   "sefer": "ספר בראשית",
