@@ -37,7 +37,10 @@ def paragraphs(docx):
         for c in com.iter(W + 'comment'):
             comments[c.get(W + 'id')] = (is_claude(c.get(W + 'author')),
                                          ''.join(t.text or '' for t in c.iter(W + 't')))
-    body = list(doc.find(W + 'body').iter(W + 'p'))
+    def toc(p):                                  # תוכן העניינים (book/add_toc.py) אינו טקסט של הספר
+        st = p.find(f'{W}pPr/{W}pStyle')
+        return st is not None and st.get(W + 'val', '').startswith('TOC')
+    body = [p for p in doc.find(W + 'body').iter(W + 'p') if not toc(p)]
     if 'word/footnotes.xml' in z.namelist():     # הערות השוליים: כל הערה – פסקה, אחרי גוף הטקסט
         foot = etree.fromstring(z.read('word/footnotes.xml'))
         body += [p for fn in foot.iter(W + 'footnote') if int(fn.get(W + 'id')) > 0 for p in fn.iter(W + 'p')]
