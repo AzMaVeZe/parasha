@@ -46,7 +46,7 @@ window.PARASHA_DATA = [
   { name: 'וישב', en: 'vayeshev', box: B('36zdx81vqr'), pdf: P('bereshit-וישב.pdf'), spotify: 'https://open.spotify.com/episode/5laeFHTpyu54kJY4tHUf7I' },
   { name: 'מקץ', en: 'miketz', box: B('divfe8qyb3'), pdf: P('bereshit-מקץ.pdf'), spotify: 'https://open.spotify.com/episode/2gQK3OoPs1p4855EUSCROn' },
   { name: 'ויגש', en: 'vayigash', box: B('l7y1v36820'), pdf: P('bereshit-ויגש.pdf'), spotify: 'https://open.spotify.com/episode/6JVfEzLZkCdjRJV9sCuJgw', spotifyFrom: '2026-12-13T08:00:00+02:00' },
-  { name: 'ויחי', en: 'vayechi', box: B('qa92ennyuc'), pdf: P('bereshit-ויחי.pdf') } ] },
+  { name: 'ויחי', en: 'vayechi', box: B('qa92ennyuc'), pdf: P('bereshit-ויחי.pdf'), spotify: 'https://open.spotify.com/episode/0gzRVDq4Gq0P8X5nJJ1kC2', spotifyFrom: '2026-12-20T08:00:00+02:00' } ] },
  { id: 'shmot', name: 'ספר שמות', compilation: P('sefer-שמות.pdf'), parshiot: [
   { name: 'שמות', en: 'shemot', box: B('xfgl8q1ql6'), pdf: P('shmot-שמות.pdf'), spotify: 'https://open.spotify.com/episode/05YILH9WcwrKbhDjf52BC3' },
   { name: 'וארא', en: 'vaera', box: B('j07xoxj06q'), pdf: P('shmot-וארא.pdf'), spotify: 'https://open.spotify.com/episode/1GzqDuNrgHkCuWHOTFmJE9', spotifyFrom: '2027-01-03T08:00:00+02:00' },
