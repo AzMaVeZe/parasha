@@ -17,6 +17,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SHEETS } from './sheets.mjs';
+import { BOOK_COLOR } from './brand.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1200, H = 630;
@@ -38,7 +39,7 @@ for (const sefer of ctx.window.PARASHA_DATA) {
       ? 'assets/previews/' + stem + '.jpg' : null;
     pages.push({
       name: p.name.replace(/(?<=[א-ת])"(?=[א-ת])/g, '״'), book: sefer.name, preview,
-      chag: sefer.id === 'chagim',
+      chag: sefer.id === 'chagim', color: BOOK_COLOR[sefer.id] || NAVY,
       ...(SHEETS[p.name] || {}),
     });
   }
@@ -51,7 +52,7 @@ const sheet = (src, w, rot, extra = '') =>
   `<img src="${fileUrl(src)}" style="width:${w}px;display:block;border-radius:4px;transform:rotate(${rot}deg);box-shadow:0 18px 40px rgba(0,0,0,.35);${extra}">`;
 
 const shell = (start, end) => `<div style="width:${W}px;height:${H}px;display:flex;background:${CREAM};font-family:'Assistant',Arial,sans-serif;overflow:hidden">
-  <div style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:54px 64px 50px;display:flex;flex-direction:column;justify-content:space-between">${start}</div>
+  <div style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:50px 60px 46px;display:flex;flex-direction:column;justify-content:space-between;position:relative">${start}</div>
   <div style="flex:0 0 470px;box-sizing:border-box;background:${NAVY};position:relative;overflow:hidden">${end}</div>
 </div>`;
 
@@ -66,17 +67,27 @@ const bottomRow = year => `<div style="display:flex;align-items:center;gap:14px;
   <span style="margin-right:auto;color:#6B6758;font-size:21px;direction:ltr">parasha.azma.app</span>
 </div>`;
 
+/* קטע מוגדל מהדף: הכותרת בכתב היד והציור נקראים גם כשהתמונה קטנה בצ'אט.
+ * zoom ביחס לתצוגה ברוחב 720 (assets/previews). */
+const crop = (src, w, h, x, y, zoom, extra = '') =>
+  `<div style="width:${w}px;height:${h}px;overflow:hidden;background:#fff url('${fileUrl(src)}') no-repeat;background-size:${720 * zoom}px auto;background-position:${-x * zoom}px ${-y * zoom}px;${extra}"></div>`;
+
+/* כיוון A: שם הפרשה גדול, פס וצבע של החומש, ותקריב של הדף בפאנל הכחול */
 function pageCard(pg) {
-  // בחג השם של "הספר" הוא "חגים ומועדים" - כותרת, בלי תגית שחוזרת עליה
-  const start = `${pg.chag ? topRow(pg.book, '') : topRow('פרשת השבוע', pg.book)}
-  <div style="display:flex;flex-direction:column;gap:22px">
-    <div data-fit style="${serif};font-size:150px;font-weight:900;line-height:1;color:${NAVY};white-space:nowrap">${pg.name}</div>${pg.verse ? `
-    <div style="border-inline-start:5px solid ${GOLD};padding-inline-start:20px;${serif};font-size:32px;font-weight:500;line-height:1.35;color:#26241E">${pg.verse}</div>` : `
-    <div style="font-size:30px;color:#4A4636">${BRAND} - ${pg.chag ? 'דף לשולחן החג' : 'דף לשולחן שבת'}</div>`}
+  const tag = pg.chag ? '' : `<div style="font-size:22px;font-weight:700;color:#fff;background:${pg.color};border-radius:999px;padding:5px 22px;white-space:nowrap">${pg.book}</div>`;
+  const start = `<div style="position:absolute;top:0;right:0;width:730px;height:8px;background:${pg.color}"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+    <div style="font-size:27px;font-weight:700;color:${NAVY}">${pg.chag ? pg.book : 'פרשת השבוע'}</div>${tag}
+  </div>
+  <div>
+    <div data-fit style="${serif};font-size:210px;font-weight:900;line-height:.95;color:${NAVY};letter-spacing:-2px;white-space:nowrap">${pg.name}</div>${pg.verse ? `
+    <div data-fit style="margin-top:22px;border-inline-start:6px solid ${GOLD};padding-inline-start:20px;font-family:'David Libre','Frank Ruhl Libre',serif;font-size:35px;font-weight:700;line-height:1.25;white-space:nowrap;color:#26241E">${pg.verse}</div>` : `
+    <div style="margin-top:22px;font-size:30px;color:#4A4636">${BRAND} - ${pg.chag ? 'דף לשולחן החג' : 'דף לשולחן שבת'}</div>`}
   </div>
   ${bottomRow(pg.year)}`;
   const end = pg.preview
-    ? `<div style="position:absolute;top:58px;inset-inline:0;display:flex;justify-content:center">${sheet(pg.preview, 340, -2.5)}</div>`
+    ? `${crop(pg.preview, 600, 700, 60, 30, 1.25, 'position:absolute;top:44px;left:-40px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.4);border-radius:4px')}
+    <div style="position:absolute;bottom:0;inset-inline:0;height:120px;background:linear-gradient(transparent,${NAVY})"></div>`
     : `<div style="position:absolute;inset:0;display:flex;align-items:center;padding:52px;${serif};font-size:58px;font-weight:900;line-height:1.15;color:${CREAM}">${BRAND}</div>`;
   return shell(start, end);
 }
@@ -114,7 +125,8 @@ async function shoot(html, out, type) {
     // שם ארוך (שמחת תורה, ט"ו באב) מוקטן עד שהוא נכנס בשורה אחת
     for (const el of document.querySelectorAll('[data-fit]')) {
       let size = parseFloat(getComputedStyle(el).fontSize);
-      while (el.scrollWidth > el.parentElement.clientWidth && size > 60) el.style.fontSize = (size -= 4) + 'px';
+      const min = size > 100 ? 60 : 22;
+      while (el.scrollWidth > el.clientWidth && size > min) el.style.fontSize = (size -= 2) + 'px';
     }
   });
   await page.screenshot(type === 'png' ? { path: out } : { path: out, type: 'jpeg', quality: 86 });
