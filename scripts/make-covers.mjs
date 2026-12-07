@@ -1,14 +1,13 @@
 #!/usr/bin/env node
-/* תמונות שער לפרקי הפודקאסט, בעיצוב הקיים של סדרת "בין הנכתב לנגלה" בספוטיפיי:
- * קרם למעלה (פרשת השבוע, תגית הספר, כותרת, פסוק הפתיחה עם פס זהב), ופאנל כחול
- * למטה (שם הכותב והשנה).
+/* תמונות שער לפרקי הפודקאסט של "בין הנכתב לנגלה" בספוטיפיי: רקע כחול במסגרת זהב,
+ * פס ותגית בצבע החומש, שם הפרשה בקרם במרכז, פסוק הפתיחה, שם הסדרה והשנה.
  *
  * כל הטקסט נכתב כאן ב-HTML עם הגופנים של האתר ולא בתוך איור: מודלי תמונה
  * משבשים עברית, וכך הכתיב והניקוד נשארים נכונים.
  *
- * הפסוק והשנה מ-scripts/sheets.mjs. line הוא משפט אופציונלי לפאנל הכחול
+ * הפסוק והשנה מ-scripts/sheets.mjs. line הוא משפט אופציונלי שבא במקום הפסוק
  * (משפט מפתח או תמיהה מהדף, או שאלה שנוסחה לפי התוכן) ונכנס רק אחרי אישור
- * של אריאל. בלעדיו הפאנל מציג את שם הסדרה.
+ * של אריאל.
  *
  * הרצה:
  *   node scripts/make-covers.mjs                 PNG ב-3000×3000 ל-assets/covers/ (נדרש playwright)
@@ -20,6 +19,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SHEETS } from './sheets.mjs';
+import { BOOK_COLOR } from './brand.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BYLINE = 'אריאל ז\'יטניצקי';
@@ -42,31 +42,28 @@ for (const sefer of ctx.window.PARASHA_DATA) {
       continue;
     }
     COVERS.push({ file, title: p.name.replace(/(?<=[א-ת])"(?=[א-ת])/g, '״'), book: sefer.id === 'chagim' ? '' : sefer.name,
+      color: BOOK_COLOR[sefer.id] || '#B8860B',
       ...SHEETS[p.name], line: LINES[file] || '' });
   }
 }
 
-/* הכרטיס עצמו: סגנון inline בלבד, כדי שיהיה ניתן לעריכה בלוח העיצוב */
-const card = c => `<div style="width:${SIZE}px;height:${SIZE}px;box-sizing:border-box;display:flex;flex-direction:column;background:#F7F2E7;font-family:'Assistant',Arial,sans-serif;overflow:hidden">
-  <div style="flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;padding:72px 76px 56px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div style="font-size:36px;font-weight:700;color:#14294D;letter-spacing:.01em">${c.book ? 'פרשת השבוע' : 'חגים ומועדים'}</div>
-${c.book ? `      <div style="font-size:28px;font-weight:600;color:#8F6A10;border:2px solid #B8860B;border-radius:999px;padding:6px 28px">${c.book}</div>` : ''}
-    </div>
-    <div style="display:flex;flex-direction:column;gap:34px">
-      <div style="font-family:'Frank Ruhl Libre',Georgia,serif;font-size:200px;font-weight:900;line-height:1;color:#14294D;white-space:nowrap" data-fit>${c.title}</div>
-      ${c.verse ? `<div style="border-inline-start:6px solid #D4A93C;padding-inline-start:24px;font-family:'Frank Ruhl Libre',Georgia,serif;font-size:42px;font-weight:500;line-height:1.35;color:#26241E">${c.verse}</div>` : ''}
-    </div>
+/* הכרטיס עצמו: סגנון inline בלבד, כדי שיהיה ניתן לעריכה בלוח העיצוב.
+ * כיוון A מסבב העיצוב של דצמבר 2026: רקע כחול מלא ושם הפרשה בקרם במרכז, כי ברשימת
+ * הפרקים בספוטיפיי (כ-60 פיקסלים) רק השם נקרא. פס ותגית בצבע החומש (scripts/brand.mjs). */
+const card = c => `<div style="width:${SIZE}px;height:${SIZE}px;box-sizing:border-box;background:#14294D;position:relative;overflow:hidden;font-family:'Assistant',Arial,sans-serif">
+  <div style="position:absolute;inset:36px;border:3px solid #D4A93C;border-radius:6px"></div>
+  <div style="position:absolute;top:0;right:0;width:100%;height:24px;background:${c.color}"></div>
+  <div style="position:absolute;top:96px;right:90px;left:90px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:44px;font-weight:700;color:#D4A93C">${c.book ? 'פרשת השבוע' : 'חגים ומועדים'}</div>
+${c.book ? `    <div style="font-size:38px;font-weight:700;color:#fff;background:${c.color};border-radius:999px;padding:6px 30px">${c.book.replace(/^ספר /, '')}</div>` : ''}
   </div>
-  <div style="flex:0 0 344px;box-sizing:border-box;background:#14294D;padding:60px 76px 56px;display:flex;flex-direction:column;justify-content:flex-end;gap:34px">
-    ${c.line
-      ? `<div style="font-family:'Frank Ruhl Libre',Georgia,serif;font-size:60px;font-weight:700;line-height:1.28;color:#F7F2E7;text-wrap:balance">${c.line}</div>`
-      : `<div style="font-family:'Frank Ruhl Libre',Georgia,serif;font-size:72px;font-weight:900;line-height:1.1;color:#F7F2E7">בין הנכתב לנגלה</div>`}
-    <div style="display:flex;align-items:center;gap:18px;font-size:32px">
-      <span style="color:#DCE4F0">${BYLINE}</span>
-${c.year ? `      <span style="color:#D4A93C">•</span>
-      <span style="color:#D4A93C;font-weight:600">${c.year}</span>` : ''}
-    </div>
+  <div style="position:absolute;top:250px;right:70px;left:70px;height:440px;display:flex;align-items:center;justify-content:center">
+    <div data-fit style="font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:900;font-size:430px;line-height:1;color:#F7F2E7;white-space:nowrap;text-align:center">${c.title}</div>
+  </div>
+  ${(c.line || c.verse) ? `<div style="position:absolute;top:705px;right:110px;left:110px;text-align:center;font-family:'David Libre','Frank Ruhl Libre',serif;font-weight:700;font-size:40px;line-height:1.3;color:#C9D3E3;text-wrap:balance">${c.line || c.verse}</div>` : ''}
+  <div style="position:absolute;bottom:96px;right:90px;left:90px;display:flex;justify-content:space-between;align-items:baseline">
+    <div style="font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:700;font-size:52px;color:#F7F2E7">בין הנכתב לנגלה</div>
+    <div style="font-size:44px;font-weight:700;color:#D4A93C">${c.year || ''}</div>
   </div>
 </div>`;
 
