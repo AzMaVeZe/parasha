@@ -17,6 +17,11 @@ for (const sefer of global.window.PARASHA_DATA) {
       isChag: sefer.id === 'chagim',
       hasPdf: !!p.pdf,
       hasPodcast: !!p.spotify,
+      // לקישורים במייל השבועי: הכתובת הלטינית של העמוד (/p/<en>/), והפרק עצמו
+      // בספוטיפיי. פרק מתוזמן מופיע במייל רק מרגע השחרור (spotifyFrom).
+      en: p.en || '',
+      spotify: p.spotify || '',
+      spotifyFrom: p.spotifyFrom || '',
     };
   }
 }
