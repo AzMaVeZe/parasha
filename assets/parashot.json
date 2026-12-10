@@ -3,372 +3,558 @@
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "bereshit",
+  "spotify": "https://open.spotify.com/episode/0lovHgQja3i0nQpSDCNgn3",
+  "spotifyFrom": ""
  },
  "נח": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "noach",
+  "spotify": "https://open.spotify.com/episode/66dyVIWrqUBKmuRTZh4fBt",
+  "spotifyFrom": ""
  },
  "לך לך": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "lech-lecha",
+  "spotify": "https://open.spotify.com/episode/6dCdj1CaZNvN2GS7ef3jAY",
+  "spotifyFrom": ""
  },
  "וירא": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayera",
+  "spotify": "https://open.spotify.com/episode/46c0HffJqLiwD7qJgJOSbv",
+  "spotifyFrom": ""
  },
  "חיי שרה": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "chayei-sara",
+  "spotify": "https://open.spotify.com/episode/0ppFcEziOE2qSsVbeSlGui",
+  "spotifyFrom": ""
  },
  "תולדות": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "toldot",
+  "spotify": "https://open.spotify.com/episode/2dUsJVjW7vuDxTDJ0UakaZ",
+  "spotifyFrom": ""
  },
  "ויצא": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayetze",
+  "spotify": "https://open.spotify.com/episode/4eoti9QbtNPXvCKKGalyUB",
+  "spotifyFrom": ""
  },
  "וישלח": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayishlach",
+  "spotify": "https://open.spotify.com/episode/4odxNvgUS5upavORemn2gw",
+  "spotifyFrom": ""
  },
  "וישב": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayeshev",
+  "spotify": "https://open.spotify.com/episode/5laeFHTpyu54kJY4tHUf7I",
+  "spotifyFrom": ""
  },
  "מקץ": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "miketz",
+  "spotify": "https://open.spotify.com/episode/2gQK3OoPs1p4855EUSCROn",
+  "spotifyFrom": ""
  },
  "ויגש": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayigash",
+  "spotify": "https://open.spotify.com/episode/6JVfEzLZkCdjRJV9sCuJgw",
+  "spotifyFrom": "2026-12-13T08:00:00+02:00"
  },
  "ויחי": {
   "sefer": "ספר בראשית",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayechi",
+  "spotify": "https://open.spotify.com/episode/0gzRVDq4Gq0P8X5nJJ1kC2",
+  "spotifyFrom": "2026-12-20T08:00:00+02:00"
  },
  "שמות": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "shemot",
+  "spotify": "https://open.spotify.com/episode/05YILH9WcwrKbhDjf52BC3",
+  "spotifyFrom": ""
  },
  "וארא": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vaera",
+  "spotify": "https://open.spotify.com/episode/1GzqDuNrgHkCuWHOTFmJE9",
+  "spotifyFrom": "2027-01-03T08:00:00+02:00"
  },
  "בא": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "bo",
+  "spotify": "https://open.spotify.com/episode/6ZRZr2MD1jJcv4QkjenjWg",
+  "spotifyFrom": "2027-01-10T08:00:00+02:00"
  },
  "בשלח": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "beshalach",
+  "spotify": "https://open.spotify.com/episode/7w9t43fGNulOUragOqb0t1",
+  "spotifyFrom": "2027-01-17T08:00:00+02:00"
  },
  "יתרו": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "yitro",
+  "spotify": "https://open.spotify.com/episode/3VbZxEt69WsuAN87JMN9wG",
+  "spotifyFrom": "2027-01-24T08:00:00+02:00"
  },
  "משפטים": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "mishpatim",
+  "spotify": "https://open.spotify.com/episode/2DBW77VXKMjkxkLNQi7qVa",
+  "spotifyFrom": "2027-01-31T08:00:00+02:00"
  },
  "תרומה": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "teruma",
+  "spotify": "https://open.spotify.com/episode/7gQ8ZeveEm8wznyGDV0f5J",
+  "spotifyFrom": "2027-02-07T08:00:00+02:00"
  },
  "תצוה": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "tetzave",
+  "spotify": "https://open.spotify.com/episode/3hqE18aXiPSwlH4lMKNinp",
+  "spotifyFrom": "2027-02-14T08:00:00+02:00"
  },
  "כי תשא": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "ki-tisa",
+  "spotify": "https://open.spotify.com/episode/3rOkdh1qDLwPlJvchzDgGU",
+  "spotifyFrom": "2027-02-21T08:00:00+02:00"
  },
  "ויקהל": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayakhel",
+  "spotify": "https://open.spotify.com/episode/74Zv2V7QRJNSpr52mGmVjR",
+  "spotifyFrom": "2027-02-28T08:00:00+02:00"
  },
  "פקודי": {
   "sefer": "ספר שמות",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "pekudei",
+  "spotify": "https://open.spotify.com/episode/74Zv2V7QRJNSpr52mGmVjR",
+  "spotifyFrom": "2027-02-28T08:00:00+02:00"
  },
  "ויקרא": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayikra",
+  "spotify": "https://open.spotify.com/episode/50yFrXsKOz8sipIykodjeu",
+  "spotifyFrom": ""
  },
  "צו": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "tzav",
+  "spotify": "https://open.spotify.com/episode/27eipqUtiZrwy851e6h39D",
+  "spotifyFrom": "2027-03-21T08:00:00+02:00"
  },
  "שמיני": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "shemini",
+  "spotify": "https://open.spotify.com/episode/6CEkJ8JjU0hZ2WKiL4ujuS",
+  "spotifyFrom": "2027-03-28T08:00:00+02:00"
  },
  "תזריע": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "tazria",
+  "spotify": "https://open.spotify.com/episode/5hX8zl8SZQUrT22LqJwddP",
+  "spotifyFrom": "2027-04-04T08:00:00+02:00"
  },
  "מצורע": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "metzora",
+  "spotify": "https://open.spotify.com/episode/5hX8zl8SZQUrT22LqJwddP",
+  "spotifyFrom": "2027-04-04T08:00:00+02:00"
  },
  "אחרי מות": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "acharei-mot",
+  "spotify": "https://open.spotify.com/episode/0q2lln45Y783PPYmROsOjz",
+  "spotifyFrom": "2027-04-25T08:00:00+02:00"
  },
  "קדושים": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "kedoshim",
+  "spotify": "https://open.spotify.com/episode/0q2lln45Y783PPYmROsOjz",
+  "spotifyFrom": "2027-04-25T08:00:00+02:00"
  },
  "אמור": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "emor",
+  "spotify": "https://open.spotify.com/episode/3tdPThkCI7Rfay0pJxN9Se",
+  "spotifyFrom": "2027-05-09T08:00:00+02:00"
  },
  "בהר סיני": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "behar",
+  "spotify": "https://open.spotify.com/episode/4zszniZ6nmHxkGAIwG0dky",
+  "spotifyFrom": "2027-05-16T08:00:00+02:00"
  },
  "בחוקותי": {
   "sefer": "ספר ויקרא",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "bechukotai",
+  "spotify": "https://open.spotify.com/episode/4zszniZ6nmHxkGAIwG0dky",
+  "spotifyFrom": "2027-05-16T08:00:00+02:00"
  },
  "במדבר": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "bamidbar",
+  "spotify": "https://open.spotify.com/episode/6LkLCj5hp8ZTokCouemaKN",
+  "spotifyFrom": ""
  },
  "נשא": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "nasso",
+  "spotify": "https://open.spotify.com/episode/4MaB6qeom8G8pcHWLOdUfL",
+  "spotifyFrom": "2027-06-06T08:00:00+02:00"
  },
  "בהעלותך": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "behaalotecha",
+  "spotify": "https://open.spotify.com/episode/0a1Zy5CWURItQNEJCrPG1j",
+  "spotifyFrom": "2027-06-13T08:00:00+02:00"
  },
  "שלח לך": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "shelach",
+  "spotify": "https://open.spotify.com/episode/51s1SRbT16paHojBBTs3F3",
+  "spotifyFrom": "2027-06-20T08:00:00+02:00"
  },
  "קרח": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "korach",
+  "spotify": "https://open.spotify.com/episode/6yWWcV7OonWNST93ZnfMIp",
+  "spotifyFrom": "2027-06-27T08:00:00+02:00"
  },
  "חקת": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "chukat",
+  "spotify": "https://open.spotify.com/episode/4aGP9R8Il6S8YZICHKSWgL",
+  "spotifyFrom": "2027-07-04T08:00:00+02:00"
  },
  "בלק": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "balak",
+  "spotify": "https://open.spotify.com/episode/40PloRmCgP1jkHzMuOckBV",
+  "spotifyFrom": "2027-07-11T08:00:00+02:00"
  },
  "פינחס": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "pinchas",
+  "spotify": "https://open.spotify.com/episode/5sQi06gKvYxD5ggIWXFnoe",
+  "spotifyFrom": "2027-07-18T08:00:00+02:00"
  },
  "מטות": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "matot",
+  "spotify": "https://open.spotify.com/episode/1PvLORSztx6ipNuCy6LFIr",
+  "spotifyFrom": "2027-07-25T08:00:00+02:00"
  },
  "מסעי": {
   "sefer": "ספר במדבר",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "masei",
+  "spotify": "https://open.spotify.com/episode/1PvLORSztx6ipNuCy6LFIr",
+  "spotifyFrom": "2027-07-25T08:00:00+02:00"
  },
  "דברים": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "devarim",
+  "spotify": "https://open.spotify.com/episode/1j7U02WHx7rvlduZkfwam5",
+  "spotifyFrom": "2027-08-01T08:00:00+02:00"
  },
  "ואתחנן": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vaetchanan",
+  "spotify": "https://open.spotify.com/episode/4aO5YhdafnBWb0TrO9la75",
+  "spotifyFrom": ""
  },
  "עקב": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "eikev",
+  "spotify": "https://open.spotify.com/episode/2Gn2Un5ylM734C88ijStrV",
+  "spotifyFrom": ""
  },
  "ראה": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "reeh",
+  "spotify": "https://open.spotify.com/episode/205LA2o3PU84d5VVmkUsIV",
+  "spotifyFrom": ""
  },
  "שופטים": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "shoftim",
+  "spotify": "https://open.spotify.com/episode/5awFggpT9TgSVzAkXoaGYT",
+  "spotifyFrom": ""
  },
  "כי תצא": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "ki-tetze",
+  "spotify": "https://open.spotify.com/episode/4irSci6Ol4Lc4ygLUM5TJV",
+  "spotifyFrom": ""
  },
  "כי תבוא": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "ki-tavo",
+  "spotify": "https://open.spotify.com/episode/4hN2anRhv17x993qG30O2D",
+  "spotifyFrom": ""
  },
  "ניצבים": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "nitzavim",
+  "spotify": "https://open.spotify.com/episode/0VdruIWMOwDZuMAgOfHUXs",
+  "spotifyFrom": ""
  },
  "וילך": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vayelech",
+  "spotify": "https://open.spotify.com/episode/0VdruIWMOwDZuMAgOfHUXs",
+  "spotifyFrom": ""
  },
  "האזינו": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "haazinu",
+  "spotify": "https://open.spotify.com/episode/1Bp0WXbdmtiMZ7NK4zAnoB",
+  "spotifyFrom": "2027-10-03T08:00:00+02:00"
  },
  "וזאת הברכה": {
   "sefer": "ספר דברים",
   "isChag": false,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "vezot-haberacha",
+  "spotify": "https://open.spotify.com/episode/1Bp0WXbdmtiMZ7NK4zAnoB",
+  "spotifyFrom": "2027-10-03T08:00:00+02:00"
  },
  "ראש השנה": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "rosh-hashana",
+  "spotify": "https://open.spotify.com/episode/6mqMtjQ7YUOPbphSVdg1Uv",
+  "spotifyFrom": ""
  },
  "יום כיפור": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": false,
-  "hasPodcast": false
+  "hasPodcast": false,
+  "en": "yom-kippur",
+  "spotify": "",
+  "spotifyFrom": ""
  },
  "סוכות": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "sukkot",
+  "spotify": "https://open.spotify.com/episode/6bFs9UUmrNPKbn1bzG0f6p",
+  "spotifyFrom": ""
  },
  "הושענא רבה": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "hoshana-raba",
+  "spotify": "https://open.spotify.com/episode/1Bp0WXbdmtiMZ7NK4zAnoB",
+  "spotifyFrom": "2027-10-03T08:00:00+02:00"
  },
  "פורים": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": false,
+  "en": "purim",
+  "spotify": "",
+  "spotifyFrom": ""
  },
  "פסח": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": false
+  "hasPodcast": false,
+  "en": "pesach",
+  "spotify": "",
+  "spotifyFrom": ""
  },
  "תשעה באב": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "tisha-bav",
+  "spotify": "https://open.spotify.com/episode/5CUr7AtRWxBH6GskgyYk82",
+  "spotifyFrom": ""
  },
  "ט\"ו באב": {
   "sefer": "חגים ומועדים",
   "isChag": true,
   "hasPdf": true,
-  "hasPodcast": true
+  "hasPodcast": true,
+  "en": "tu-bav",
+  "spotify": "https://open.spotify.com/episode/2YyvxNaZlQT5IGpwnqGx8r",
+  "spotifyFrom": ""
  }
 }

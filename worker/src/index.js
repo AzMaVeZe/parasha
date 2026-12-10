@@ -198,15 +198,19 @@ async function sendWeeklyCore(env, day) {
   const site = env.SITE_URL.replace(/\/$/, '');
   const blocks = picks.map(p => {
     const title = p.meta.isChag ? p.name : 'פרשת ' + p.name;
-    const url = site + '/#p=' + encodeURIComponent(p.name);
+    // כתובת העמוד הסטטי (/p/<en>/), ובלעדיה הכתובת הישנה של הארכיון
+    const url = p.meta.en ? site + '/p/' + p.meta.en + '/' : site + '/#p=' + encodeURIComponent(p.name);
+    // "להאזנה" מוביל לפרק עצמו בספוטיפיי, ורק כשהוא כבר שוחרר
+    const pod = p.meta.spotify && (!p.meta.spotifyFrom || Date.parse(p.meta.spotifyFrom) <= Date.now())
+      ? p.meta.spotify : '';
     return `
       <div style="border:1px solid #EFE7D5;border-radius:10px;padding:16px 18px;margin-bottom:14px">
         <div style="font-size:13px;color:#8F6A10;font-weight:600">${esc(p.kind)}</div>
         <div style="font-size:21px;font-weight:700;color:#14294D;margin:2px 0 10px">${esc(title)}</div>
         <a href="${esc(url)}" style="display:inline-block;background:#1B3A6B;color:#fff;text-decoration:none;
            padding:10px 20px;border-radius:6px;font-weight:600">לדף ולהורדה</a>
-        ${p.meta.hasPodcast
-          ? `<a href="${esc(url)}" style="display:inline-block;margin-inline-start:8px;color:#1DB954;
+        ${pod
+          ? `<a href="${esc(pod)}" style="display:inline-block;margin-inline-start:8px;color:#1DB954;
                text-decoration:none;padding:10px 4px;font-weight:600">🎧 להאזנה לפודקאסט</a>`
           : ''}
       </div>`;

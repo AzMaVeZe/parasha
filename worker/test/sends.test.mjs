@@ -15,7 +15,7 @@ let hebcalDown = false;
 const mails = [];
 globalThis.fetch = async (url, init) => {
   url = String(url);
-  if (url.includes('parashot.json')) return new Response(JSON.stringify({ 'נח': { hasPdf: true } }));
+  if (url.includes('parashot.json')) return new Response(JSON.stringify({ 'נח': { hasPdf: true, en: 'noach', spotify: 'https://open.spotify.com/episode/X1', spotifyFrom: '2026-01-01T08:00:00+02:00' } }));
   if (url.includes('hebcal.com')) {
     if (hebcalDown) throw new Error('hebcal unreachable');
     return new Response(JSON.stringify({ items: [{ category: 'parashat', hebrew: 'פרשת נח', date: '2026-10-24' }] }));
@@ -50,6 +50,8 @@ ok('הכישלון נספר עם סיבה', log[0]?.failed === 1 && /invalid|422
 ok('כתובת שנכשלה מוסתרת', log[0]?.errors?.[0]?.to === 'ba***@example.com');
 ok('נספרו נרשמים של יום אחר ושלא אישרו', log[0]?.otherDay === 1 && log[0]?.notActive === 1);
 ok('רשום הדף שנשלח', log[0]?.sheets?.[0] === 'נח');
+ok('קישור הפודקאסט מוביל לספוטיפיי', (mails[0]?.html || '').includes('href="https://open.spotify.com/episode/X1"'));
+ok('קישור הדף באותיות לטיניות', (mails[0]?.html || '').includes('https://parasha.azma.app/p/noach/'));
 ok('רשום שזו שליחה מתוזמנת', log[0]?.trigger === 'cron' && log[0]?.day === 'thu');
 
 // 2. תקלה בדרך (Hebcal לא זמין) — גם היא נרשמת, במקום להיעלם
